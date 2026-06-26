@@ -4,134 +4,51 @@
 
 This project is a Backend API Development project created as part of the DecodeLabs Full Stack Internship.
 
-The goal of this project is to build a simple REST API using Node.js and Express.js that can handle requests, process JSON data, and send responses.
+The goal of this project is to build a REST API using Node.js, Express.js, and PostgreSQL.
 
-This project demonstrates basic backend concepts like API routing, request handling, response handling, and input validation.
+The API can handle client requests, process JSON data, store information in a database, and send responses.
+
+This project demonstrates backend concepts like API routing, CRUD operations, database integration, request handling, and validation.
 
 ---
 
-# 🛠 Technologies Used
+## 🛠 Technologies Used
 
 - Node.js
 - Express.js
 - JavaScript
+- PostgreSQL
+- pgAdmin 4
 - Postman (API Testing)
 
 ---
 
 # ✨ Features
 
-## ✅ API Server
+## ✅ Backend Server
 
 - Created a backend server using Express.js
-- Handles client requests and sends responses
-
-
-## ✅ GET API
-
-Fetches student information from the server.
-
-Endpoint:
-
-
-GET /students
-
-
-
-## ✅ POST API
-
-Creates new student data using JSON input.
-
-Endpoint:
-
-
-POST /students
-
-
-
-## ✅ Input Validation
-
-Checks required fields before adding data.
-
-Example:
-
-If name is missing, API returns an error message.
+- Handles HTTP requests and responses
+- Uses JSON data format
 
 ---
 
-# 📂 Project Structure
+## ✅ CRUD Operations
 
+This API supports complete CRUD functionality:
 
-Project-2-Backend-API
+### 1. Create Student
 
-│
-├── node_modules
-│
-├── routes
-│ └── studentRoutes.js
-│
-├── server.js
-│
-├── package.json
-│
-├── package-lock.json
-│
-└── README.md
-
-
----
-
-# ▶️ How to Run
-
-## Step 1: Install dependencies
-
-
-npm install
-
-
-## Step 2: Start server
-
-
-node server.js
-
-
-Server runs on:
-
-
-http://localhost:3000
-
-
----
-
-# 🔗 API Testing
-
-## GET Students
-
-URL:
-
-
-http://localhost:3000/students
-
-
-Method:
-
-
-GET
-
-
-
-## Add Student
-
-URL:
-
-
-http://localhost:3000/students
-
-
-Method:
+**Method:**
 
 
 POST
+
+
+**Endpoint:**
+
+
+/students
 
 
 Example JSON:
@@ -141,6 +58,86 @@ Example JSON:
     "name":"Afreen",
     "course":"Backend Development"
 }
+2. Read Students
+
+Method:
+
+GET
+
+Endpoint:
+
+/students
+
+Fetches all student records from PostgreSQL database.
+
+3. Update Student
+
+Method:
+
+PUT
+
+Endpoint:
+
+/students/:id
+
+Updates existing student information.
+
+4. Delete Student
+
+Method:
+
+DELETE
+
+Endpoint:
+
+/students/:id
+
+Deletes student records from database.
+
+📂 Project Structure
+Backend-API
+
+│
+├── config
+│   └── db.js
+│
+├── controllers
+│   └── studentController.js
+│
+├── routes
+│   └── studentRoutes.js
+│
+├── server.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+▶️ How to Run
+Step 1: Install Dependencies
+npm install
+Step 2: Start Server
+node server.js
+
+Server runs on:
+
+http://localhost:3000
+🔗 API Testing
+
+Use Postman to test APIs.
+
+Base URL:
+
+http://localhost:3000
+
+Available APIs:
+
+GET     /students
+
+POST    /students
+
+PUT     /students/:id
+
+DELETE  /students/:id
 🎯 Learning Outcomes
 
 Through this project I learned:
@@ -148,9 +145,11 @@ Through this project I learned:
 Creating backend servers
 Working with Express.js
 Building REST APIs
-Handling JSON data
+Connecting PostgreSQL database
+Performing CRUD operations
 Testing APIs using Postman
-Understanding client-server communication
+Handling JSON data
+Organizing backend code using routes and controllers
 👩‍💻 Author
 
 Afreen
@@ -160,3 +159,10 @@ Full Stack Developer Intern Candidate
 🙏 Acknowledgement
 
 Thanks to DecodeLabs for providing this internship opportunity and helping me improve my Full Stack Development skills.
+
+
+After pasting:
+
+Click **Commit changes** ✅
+
+Your GitHub README will now match your actual Project 3. 🚀
